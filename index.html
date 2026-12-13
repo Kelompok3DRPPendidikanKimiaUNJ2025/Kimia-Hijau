@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIMIA HIJAU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --kertas: #f6f1e7;
+        --kertas-gelap: #ece4d2;
+        --tinta: #2b2a25;
+        --tinta-pudar: #6a665a;
+        --daun: #4a6b3a;
+        --daun-tua: #35502a;
+        --tanah: #b5703c;
+        --garis: #d8cfb9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        background: var(--kertas);
+        color: var(--tinta);
+        font-family: 'Nunito', Georgia, sans-serif;
+        font-size: 17px;
+        line-height: 1.75;
+    }
+
+    .halaman {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 56px 24px 40px;
+    }
+
+    h1, h2, caption {
+        font-family: 'Lora', Georgia, serif;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 5vw, 2.8rem);
+        line-height: 1.2;
+        color: var(--daun-tua);
+        margin: 0 0 12px;
+        padding-bottom: 20px;
+        border-bottom: 3px double var(--garis);
+    }
+
+    h2 {
+        font-size: 1.6rem;
+        color: var(--daun-tua);
+        margin: 52px 0 14px;
+    }
+
+    h2::before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 12px;
+        background: var(--tanah);
+        border-radius: 50% 0 50% 0;
+        transform: rotate(-12deg);
+        vertical-align: middle;
+    }
+
+    p { margin: 0 0 16px; }
+
+    b, strong { color: var(--daun-tua); }
+    i, em { color: var(--tinta-pudar); }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 18px 0 0;
+    }
+
+    ul li {
+        position: relative;
+        padding: 14px 18px 14px 20px;
+        margin-bottom: 10px;
+        background: #fbf8f0;
+        border-left: 4px solid var(--daun);
+        border-radius: 0 8px 8px 0;
+    }
+
+    ul li:nth-child(even) { border-left-color: var(--tanah); }
+
+    .tabel-bungkus {
+        overflow-x: auto;
+        margin: 24px 0;
+        border: 1px solid var(--garis);
+        border-radius: 10px;
+        background: #fffdf7;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    caption {
+        caption-side: top;
+        text-align: left;
+        font-size: 1.1rem;
+        font-weight: 700;
+        padding: 14px 16px;
+        color: var(--daun-tua);
+    }
+
+    th {
+        background: var(--daun-tua);
+        color: #f6f1e7;
+        text-align: left;
+        padding: 12px 14px;
+        font-weight: 600;
+    }
+
+    td {
+        padding: 12px 14px;
+        vertical-align: top;
+        border-top: 1px solid var(--garis);
+    }
+
+    tr:nth-child(even) td { background: #f8f3e6; }
+    tr:hover td { background: var(--kertas-gelap); }
+
+    td:first-child { white-space: nowrap; }
+
+    footer {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 24px;
+        text-align: center;
+        border-top: 1px solid var(--garis);
+        color: var(--tinta-pudar);
+    }
+
+    /* ---------- bagian interaktif ---------- */
+    #progres {
+        position: fixed;
+        top: 0; left: 0;
+        height: 4px;
+        width: 0;
+        background: linear-gradient(90deg, var(--daun), var(--tanah));
+        z-index: 50;
+        transition: width .1s linear;
+    }
+
+    .alat {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin: 18px 0 6px;
+    }
+
+    .alat input[type="search"],
+    .kotak input[type="text"],
+    .kotak input[type="number"] {
+        flex: 1 1 220px;
+        font: inherit;
+        font-size: 15px;
+        padding: 10px 14px;
+        border: 1px solid var(--garis);
+        border-radius: 8px;
+        background: #fffdf7;
+        color: var(--tinta);
+    }
+
+    input:focus-visible, button:focus-visible {
+        outline: 2px solid var(--tanah);
+        outline-offset: 2px;
+    }
+
+    button {
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--daun);
+        background: transparent;
+        color: var(--daun-tua);
+        cursor: pointer;
+        transition: background .15s, color .15s, transform .1s;
+    }
+
+    button:hover { background: var(--daun); color: #fff; }
+    button:active { transform: scale(.97); }
+    button.aktif { background: var(--daun-tua); color: #fff; }
+
+    .info-kecil {
+        font-size: 14px;
+        color: var(--tinta-pudar);
+        margin: 4px 0 0;
+    }
+
+    #tabel-prinsip tr[data-no] { cursor: pointer; transition: opacity .2s; }
+    #tabel-prinsip tr[data-no].sembunyi { display: none; }
+    #tabel-prinsip tr[data-no].paham td:first-child::after {
+        content: " \2713";
+        color: var(--daun);
+        font-weight: 700;
+    }
+    #tabel-prinsip tr[data-no].paham td { background: #e9f0dc; }
+    mark { background: #f4d9a8; color: inherit; padding: 0 2px; border-radius: 3px; }
+
+    #tabel-banding.sorot-konv td:nth-child(3),
+    #tabel-banding.sorot-konv th:nth-child(3),
+    #tabel-banding.sorot-hijau td:nth-child(2),
+    #tabel-banding.sorot-hijau th:nth-child(2) { opacity: .28; }
+
+    .kotak {
+        background: #fbf8f0;
+        border: 1px solid var(--garis);
+        border-radius: 12px;
+        padding: 22px;
+        margin-top: 18px;
+    }
+
+    .kotak label {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        margin: 12px 0 6px;
+    }
+
+    .hasil {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 8px;
+        background: #e9f0dc;
+        border-left: 4px solid var(--daun);
+        min-height: 24px;
+    }
+
+    .hasil.merah { background: #f5e0d2; border-left-color: var(--tanah); }
+
+    .batang {
+        height: 12px;
+        border-radius: 99px;
+        background: var(--garis);
+        overflow: hidden;
+        margin-top: 10px;
+    }
+    .batang span {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--daun);
+        transition: width .5s ease;
+    }
+
+    .soal { margin-bottom: 22px; }
+    .soal p { font-weight: 600; margin-bottom: 10px; }
+    .pilihan { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+    .pilihan button { text-align: left; border-radius: 10px; }
+    .pilihan button.benar { background: var(--daun); color: #fff; }
+    .pilihan button.salah { background: var(--tanah); border-color: var(--tanah); color: #fff; }
+    .umpan { font-size: 14px; color: var(--tinta-pudar); margin-top: 8px; min-height: 20px; }
+
+    #naik {
+        position: fixed;
+        right: 20px; bottom: 20px;
+        width: 44px; height: 44px;
+        padding: 0;
+        border-radius: 50%;
+        background: var(--daun-tua);
+        color: #fff;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s;
+    }
+    #naik.tampil { opacity: 1; pointer-events: auto; }
+
+    /* ---------- game selamatkan sungai ---------- */
+    .game {
+        position: relative;
+        margin-top: 18px;
+        border: 3px solid var(--daun-tua);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--kertas-gelap);
+        box-shadow: 0 6px 0 rgba(53, 80, 42, .18);
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .arena { position: relative; height: 400px; overflow: hidden; }
+    .arena > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+    @keyframes alir { to { stroke-dashoffset: -100; } }
+    .kilau { animation: alir 5s linear infinite; }
+
+    .hud {
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        z-index: 8;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+        padding: 8px 12px;
+        background: rgba(43, 42, 37, .82);
+        color: #f6f1e7;
+        font-size: 14px;
+        font-weight: 700;
+    }
+    .hud .skor b { color: #f2c94c; font-size: 16px; }
+    .hud .nyawa span { font-size: 17px; color: #e5574b; margin-left: 2px; }
+    .hud .nyawa span.mati { color: #555; }
+    .hud .jernih { flex: 1 1 150px; min-width: 130px; font-size: 12px; letter-spacing: .02em; }
+    .hud .jernih .batang { margin-top: 4px; height: 9px; background: rgba(255, 255, 255, .22); }
+    .hud .jernih .batang span { background: #7fd0e6; }
+    .hud button.jeda {
+        padding: 5px 12px;
+        border-color: #f6f1e7;
+        color: #f6f1e7;
+        border-radius: 8px;
+    }
+    .hud button.jeda:hover { background: #f6f1e7; color: var(--tinta); }
+
+    .item {
+        position: absolute;
+        left: 0; top: 0;
+        z-index: 5;
+        width: 78px; height: 78px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, .85), rgba(255, 255, 255, .38) 60%, rgba(255, 255, 255, .22));
+        border: 2px solid rgba(255, 255, 255, .8);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: grab;
+        touch-action: none;
+        will-change: transform;
+    }
+    .item svg { width: 36px; height: 36px; pointer-events: none; }
+    .item span {
+        font-size: 10.5px;
+        line-height: 1.05;
+        font-weight: 700;
+        color: var(--tinta);
+        text-align: center;
+        max-width: 64px;
+        pointer-events: none;
+        margin-top: 1px;
+    }
+    .item.diseret { cursor: grabbing; z-index: 10; box-shadow: 0 10px 18px rgba(0, 0, 0, .35); }
+    .item.dipilih { outline: 3px solid #f2c94c; outline-offset: 2px; }
+    .item.hilang { transition: opacity .25s, scale .25s; opacity: 0; scale: .4; pointer-events: none; }
+
+    .pop {
+        position: absolute;
+        left: 50%; bottom: 12px;
+        z-index: 9;
+        width: min(92%, 520px);
+        translate: -50% 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s, translate .25s;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: #fffdf7;
+        border-left: 6px solid var(--daun);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .pop.tampil { opacity: 1; translate: -50% 0; }
+    .pop.salah { border-left-color: var(--tanah); }
+
+    .bins {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        padding: 10px;
+        background: var(--kertas-gelap);
+    }
+    .bins .bin {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-height: 92px;
+        padding: 8px 4px;
+        border: 0;
+        border-radius: 12px 12px 6px 6px;
+        border-top: 8px solid rgba(0, 0, 0, .25);
+        color: #fff;
+        font-size: 12px;
+        line-height: 1.15;
+        font-weight: 700;
+        text-align: center;
+        transition: transform .12s, filter .12s;
+    }
+    .bins .bin i { font-style: normal; font-size: 26px; line-height: 1; }
+    .bins .bin:hover { filter: brightness(1.1); }
+    .bins .bin.sasar { transform: translateY(-6px) scale(1.04); filter: brightness(1.18); }
+    .bins .bin.benar { animation: kedip-benar .5s; }
+    .bins .bin.salah { animation: kedip-salah .5s; }
+    .bins .plastik { background: #2f78b7; }
+    .bins .biodiesel { background: #d9822b; }
+    .bins .kompos { background: #4a8a3a; }
+    .bins .b3 { background: #4a4a4a; }
+    @keyframes kedip-benar { 40% { box-shadow: 0 0 0 6px rgba(127, 208, 230, .9); } }
+    @keyframes kedip-salah { 25%, 75% { translate: -4px 0; } 50% { translate: 4px 0; } }
+
+    .overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 24px;
+        text-align: center;
+        background: rgba(30, 40, 24, .82);
+        color: #f6f1e7;
+    }
+    .overlay.sembunyi { display: none; }
+    .overlay h3 { font-family: 'Lora', Georgia, serif; font-size: 1.7rem; margin: 0; }
+    .overlay p { margin: 0 0 8px; max-width: 460px; font-size: 15px; }
+    .overlay button { background: #f6f1e7; color: var(--daun-tua); border-color: #f6f1e7; padding: 11px 26px; font-size: 16px; }
+    .overlay button:hover { background: #f2c94c; color: var(--tinta); border-color: #f2c94c; }
+
+    @media (max-width: 600px) {
+        .arena { height: 340px; }
+        .item { width: 66px; height: 66px; }
+        .item svg { width: 30px; height: 30px; }
+        .item span { font-size: 9.5px; max-width: 56px; }
+        .bins .bin { font-size: 10.5px; min-height: 84px; }
+        .bins .bin i { font-size: 22px; }
+    }
+
+    @media (max-width: 600px) {
+        body { font-size: 16px; }
+        .halaman { padding: 36px 16px 24px; }
+        h2 { margin-top: 40px; }
+    }
+
+    .watermark-kelompok {
+        position: fixed;
+        bottom: 15px;
+        right: 18px;
+        z-index: 9999;
+        background: rgba(30, 90, 55, 0.85);
+        color: white;
+        padding: 9px 16px;
+        border-radius: 25px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        pointer-events: none;
+    }
+</style>
+</head>
+
+<body>
+<div id="progres"></div>
+<div class="watermark-kelompok">
+    KELOMPOK 3 | Pendidikan Kimia B 2025
+</div>
+<div class="halaman">
+
+
+<h1>KIMIA HIJAU: Mengenal Lebih Dekat Prinsip Kimia Berkelanjutan</h1>
+
+<h2>Apa Itu Kimia Hijau?</h2>
+<p><b>Kimia Hijau</b> <i>(Green Chemistry)</i>, yang juga dikenal sebagai <b>Kimia Berkelanjutan</b> <i>(Sustainable Chemistry)</i>, adalah filosofi dan pendekatan perancangan produk serta proses kimia yang secara sistematis mengurangi atau menghilangkan penggunaan maupun pembentukan zat-zat berbahaya bagi kesehatan manusia dan lingkungan <em>(Anastas &amp; Warner, 1998).</em></p>
+
+<p>Berbeda dengan ilmu lingkungan <i>(environmental chemistry)</i> yang mempelajari nasib, transportasi, dan dampak polutan yang telah dilepaskan ke alam, Kimia Hijau bekerja pada tingkat molekuler sebelum limbah terbentuk. Pendekatan ini mencakup seluruh siklus hidup <i>(life cycle)</i> suatu produk kimia, mulai dari pemilihan bahan baku terbarukan, desain jalur sintesis berenergi rendah, pemilihan pelarut aman, hingga kemampuan produk terurai secara alami setelah masa pakainya berakhir.</p>
+
+<h2>Tujuan Kimia Hijau</h2>
+<p>Penerapan kimia hijau di sektor akademik, laboratorium riset, dan manufaktur industri diarahkan untuk mencapai lima tujuan mendasar:</p>
+<ul>
+    <li><b>Pencegahan Polusi pada Sumbernya <i>(Source Reduction)</i>:</b> Mengeliminasi pembentukan limbah beracun dan emisi berbahaya langsung pada tahap perancangan reaksi, bukan mengandalkan instalasi pengolahan limbah di akhir proses.</li>
+    <li><b>Efisiensi Atom dan Sumber Daya:</b> Memaksimalkan penggabungan seluruh atom reaktan ke dalam struktur produk akhir sehingga tidak ada bahan baku yang terbuang menjadi produk sampingan.</li>
+    <li><b>Keselamatan Kerja dan Kesehatan Publik:</b> Menurunkan risiko kecelakaan industri seperti ledakan, kebakaran, kebocoran gas beracun, serta paparan senyawa karsinogenik maupun disruptor endokrin bagi pekerja dan masyarakat.</li>
+    <li><b>Kemandirian Bahan Baku Terbarukan:</b> Mengalihkan ketergantungan industri kimia dari bahan baku fosil yang kian menipis menuju pemanfaatan biomassa pertanian, kehutanan, dan kelautan yang berkelanjutan.</li>
+    <li><b>Efisiensi Energi dan Dekarbonisasi:</b> Menjalankan proses sintesis pada suhu dan tekanan ruang <i>(ambient conditions)</i> menggunakan katalis selektif guna menekan jejak karbon industri kimia.</li>
+</ul>
+
+<h2>Prinsip-Prinsip Kimia Hijau</h2>
+<p>Kerangka kerja operasional kimia hijau dirumuskan oleh Paul Anastas dan John Warner ke dalam 12 prinsip fundamental yang saling terintegrasi.</p>
+
+<div class="alat">
+    <input type="search" id="cari" placeholder="Cari prinsip, misalnya katalis atau limbah" aria-label="Cari prinsip kimia hijau">
+</div>
+<p class="info-kecil">Klik sebuah baris untuk menandainya sebagai sudah dipahami. <span id="hitung">0 dari 12 prinsip sudah dipahami.</span></p>
+<div class="batang"><span id="batang-paham"></span></div>
+
+<div class="tabel-bungkus" style="margin-top:16px;">
+<table id="tabel-prinsip">
+    <caption>12 Prinsip Kimia Hijau</caption>
+    <tr>
+        <th>No.</th>
+        <th>Prinsip Kimia Hijau</th>
+        <th>Penjelasan Konseptual dan Teknis</th>
+    </tr>
+
+    <tr>
+        <td>1</td>
+        <td>Pencegahan Limbah
+            <br>
+            <i>(Prevention)</i></td>
+        <td>Jauh lebih baik mencegah terbentuknya limbah sejak awal daripada mengolah, menetralkan, atau membersihkan limbah setelah terlanjur diproduksi.</td>
+    </tr>
+
+    <tr>
+        <td>2</td>
+        <td>Ekonomi Atom
+            <br>
+            <i>(Atom Economy)</i></td>
+        <td>Metode sintesis harus dirancang untuk memaksimalkan inkorporasi semua material yang digunakan dalam proses ke dalam produk akhir yang diinginkan.</td>
+    </tr>
+
+    <tr>
+        <td>3</td>
+        <td>Sintesis Kimia yang Tidak Berbahaya
+            <br>
+            <i>(Less Hazardous Chemical Syntheses)</i></td>
+        <td>Jika memungkinkan, metode sintesis harus dirancang untuk menggunakan dan menghasilkan zat yang memiliki toksisitas rendah atau nol terhadap kesehatan manusia dan lingkungan.</td>
+    </tr>
+
+    <tr>
+        <td>4</td>
+        <td>Perancangan Bahan Kimia yang Lebih Aman
+            <br>
+            <i>(Designing Safer Chemicals)</i></td>
+        <td>Produk kimia harus dirancang agar tetap efektif menjalankan fungsi utamanya sambil meminimalkan tingkat toksisitas intrinsiknya.</td>
+    </tr>
+
+    <tr>
+        <td>5</td>
+        <td>Pelarut dan Zat Tambahan yang Lebih Aman
+            <br>
+            <i>(Safer Solvents and Auxiliaries)</i></td>
+        <td>Penggunaan zat pembantu (pelarut, agen pemisah, dll.) harus dihindari sebisa mungkin, dan jika harus digunakan, wajib memilih zat yang tidak beracun dan tidak mudah terbakar.</td>
+    </tr>
+
+    <tr>
+        <td>6</td>
+        <td>Desain untuk Efisiensi Energi
+            <br>
+            <i>(Design for Energy Efficiency)</i></td>
+        <td>Kebutuhan energi dalam proses kimia harus dikenali dampak lingkungan dan ekonominya serta diminimalkan; metode sintesis sedapat mungkin dijalankan pada suhu dan tekanan ruang.</td>
+    </tr>
+
+    <tr>
+        <td>7</td>
+        <td>Penggunaan Bahan Baku Terbarukan
+            <br>
+            <i>(Use of Renewable Feedstocks)</i></td>
+        <td>Bahan mentah atau bahan baku harus bersifat terbarukan (seperti biomassa nabati) daripada menghabiskan sumber daya fosil yang tidak terbarukan setiap kali layak secara teknis dan ekonomis.</td>
+    </tr>
+
+    <tr>
+        <td>8</td>
+        <td>Mengurangi Turunan Kimia
+            <br>
+            <i>(Reduce Derivatives)</i></td>
+        <td>Derivatisasi yang tidak perlu (penggunaan gugus pemblokir, proteksi/deproteksi, atau modifikasi sementara) harus diminimalkan atau dihindari karena memerlukan reagen tambahan dan menghasilkan limbah.</td>
+    </tr>
+
+    <tr>
+        <td>9</td>
+        <td>Katalisis
+            <br>
+            <i>(Catalysis)</i></td>
+        <td>Reagen katalitik (yang selektif dan dapat digunakan berulang kali dalam jumlah kecil) jauh lebih unggul dibandingkan reagen stoikiometrik yang habis bereaksi dalam jumlah besar.</td>
+    </tr>
+
+    <tr>
+        <td>10</td>
+        <td>Desain untuk Degradasi
+            <br>
+            <i>(Design for Degradation)</i></td>
+        <td>Produk kimia harus dirancang sedemikian rupa sehingga pada akhir masa fungsinya, zat tersebut terurai menjadi produk degradasi yang tidak berbahaya dan tidak persisten di lingkungan.</td>
+    </tr>
+
+    <tr>
+        <td>11</td>
+        <td>Analisis <i>Real-Time</i> untuk Pencegahan Polusi
+            <br>
+            <i>(Real-Time Analysis for Pollution Prevention)</i></td>
+        <td>Metodologi analitik perlu dikembangkan lebih lanjut untuk memungkinkan pemantauan dan pengendalian proses secara langsung <i>(in-process)</i> sebelum zat berbahaya terbentuk.</td>
+    </tr>
+
+    <tr>
+        <td>12</td>
+        <td>Kimia yang Secara Inheren Lebih Aman untuk Pencegahan Kecelakaan
+            <br>
+            <i>(Inherently Safer Chemistry for Accident Prevention)</i></td>
+        <td>Zat dan wujud zat (gas, cair, padat) yang digunakan dalam proses kimia harus dipilih untuk meminimalkan potensi kecelakaan kimia, termasuk pelepasan gas beracun, ledakan, dan kebakaran.</td>
+    </tr>
+</table>
+</div>
+
+<h2>Kimia Konvensional vs Kimia Hijau</h2>
+<p>Transformasi dari kimia tradisional menuju kimia hijau menuntut pergeseran paradigma secara menyeluruh pada setiap aspek operasional industri maupun laboratorium pendidikan:</p>
+
+<div class="alat">
+    <button type="button" data-mode="" class="aktif">Normal</button>
+    <button type="button" data-mode="sorot-konv">Sorot konvensional</button>
+    <button type="button" data-mode="sorot-hijau">Sorot kimia hijau</button>
+</div>
+
+<div class="tabel-bungkus">
+<table id="tabel-banding">
+<tr>
+    <th>Aspek Tinjauan</th>
+    <th>Kimia Konvensional (Tradisional)</th>
+    <th>Kimia Hijau <i>(Green Chemistry)</i></th>
+</tr>
+
+<tr>
+    <td><b>Strategi Pengelolaan Limbah</b></td>
+    <td>Pendekatan kuratif <i>(end-of-pipe)</i>: limbah diproduksi terlebih dahulu lalu diolah melalui insinerasi, pengenceran, atau penimbunan.</td>
+    <td>Pendekatan preventif: merancang jalur reaksi tanpa limbah <i>(zero-waste design)</i> sehingga biaya pengolahan limbah ditekan sejak hulu.</td>
+</tr>
+
+<tr>
+    <td><b>Sumber Bahan Baku <i>(Feedstock)</i></b></td>
+    <td>Bergantung pada sumber daya tak terbarukan seperti minyak bumi (petrokimia), gas alam, batu bara, dan mineral tambang primer.</td>
+    <td>Memanfaatkan sumber daya terbarukan seperti biomassa lignoselulosa, minyak nabati, mikroalga, serta daur ulang limbah organik.</td>
+</tr>
+
+<tr>
+    <td><b>Penggunaan Pelarut</b></td>
+    <td>Menggunakan pelarut organik volatil (VOC) dan beracun seperti benzena, kloroform, diklorometana, dan toluena dalam volume besar.</td>
+    <td>Menggunakan air, karbon dioksida superkritis (scCO2), cairan ionik ramah lingkungan, pelarut eutektik dalam (DES), atau reaksi tanpa pelarut <i>(solvent-free)</i>.</td>
+</tr>
+
+<tr>
+    <td><b>Jenis Reagen dan Katalis</b></td>
+    <td>Mengandalkan reagen stoikiometrik berlebih yang menghasilkan produk sampingan garam anorganik dalam jumlah besar.</td>
+    <td>Menggunakan biokatalis (enzim), fotokatalis, maupun katalis heterogen yang dapat dipisahkan dan digunakan kembali berulang kali.</td>
+</tr>
+
+<tr>
+    <td><b>Kebutuhan Energi Proses</b></td>
+    <td>Memerlukan pemanasan ekstrem, tekanan tinggi, dan waktu refluks yang panjang sehingga boros energi fosil.</td>
+    <td>Berlangsung pada suhu dan tekanan ambien, atau memanfaatkan energi alternatif seperti gelombang mikro <i>(microwave)</i> dan ultrasonikasi.</td>
+</tr>
+
+<tr>
+    <td><b>Nasib Akhir Produk</b></td>
+    <td>Persisten di alam, tahan degradasi biologis (rekalsitran), dan terakumulasi dalam jaringan lemak makhluk hidup (bioakumulasi).</td>
+    <td><i>Biodegradable</i> (mudah terurai oleh mikroorganisme menjadi CO2, H2O, dan biomassa aman) tanpa meninggalkan residu toksik.</td>
+</tr>
+
+<tr>
+    <td><b>Ukuran Keberhasilan Sintesis</b></td>
+    <td>Hanya diukur dari tingginya persen rendemen <i>(percentage yield)</i> produk utama tanpa memperhitungkan volume limbah sampingan.</td>
+    <td>Diukur melalui kombinasi rendemen tinggi, Ekonomi Atom <i>(Atom Economy)</i>, serta rendahnya Faktor Lingkungan <i>(E-Factor)</i>.</td>
+</tr>
+</table>
+</div>
+
+<h2>Game: Selamatkan Sungai</h2>
+<p>Sampah dan limbah hanyut terbawa arus. Seret setiap benda ke wadah yang paling tepat sebelum sampai ke dasar sungai. Di layar sentuh atau kalau malas menyeret, ketuk bendanya dulu lalu ketuk wadah tujuan.</p>
+
+<div class="game" id="game">
+    <div class="arena" id="arena">
+        <svg viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="800" height="400" fill="#5d8a45"/>
+            <circle cx="70" cy="70" r="46" fill="#3f6a2f"/><circle cx="40" cy="190" r="56" fill="#35592a"/>
+            <circle cx="90" cy="320" r="48" fill="#3f6a2f"/><circle cx="740" cy="90" r="52" fill="#35592a"/>
+            <circle cx="765" cy="230" r="44" fill="#3f6a2f"/><circle cx="720" cy="350" r="54" fill="#35592a"/>
+            <path d="M400 -20 C 250 80, 560 150, 400 240 S 260 340, 400 430" fill="none" stroke="#c9b27a" stroke-width="372" stroke-linecap="round"/>
+            <path id="sungai-warna" d="M400 -20 C 250 80, 560 150, 400 240 S 260 340, 400 430" fill="none" stroke="hsl(45,35%,38%)" stroke-width="350" stroke-linecap="round"/>
+            <path class="kilau" d="M400 -20 C 250 80, 560 150, 400 240 S 260 340, 400 430" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="240" stroke-dasharray="30 70"/>
+        </svg>
+        <div class="hud">
+            <div class="skor">SKOR <b id="g-skor">0</b></div>
+            <div class="nyawa" id="g-nyawa" aria-label="Nyawa"></div>
+            <div class="jernih">KEJERNIHAN AIR <span id="g-persen">15%</span>
+                <div class="batang"><span id="g-bar"></span></div>
+            </div>
+            <button type="button" class="jeda" id="g-jeda">Jeda</button>
+        </div>
+        <div class="pop" id="g-pop" role="status"></div>
+    </div>
+    <div class="bins">
+        <button type="button" class="bin plastik" data-bin="plastik" aria-label="Wadah daur ulang plastik"><i>&#9851;&#65039;</i>Daur Ulang Plastik</button>
+        <button type="button" class="bin biodiesel" data-bin="biodiesel" aria-label="Wadah pengolahan biodiesel"><i>&#9981;</i>Pengolahan Biodiesel</button>
+        <button type="button" class="bin kompos" data-bin="kompos" aria-label="Wadah kompos organik"><i>&#127811;</i>Kompos Organik</button>
+        <button type="button" class="bin b3" data-bin="b3" aria-label="Wadah penanganan limbah B3"><i>&#9760;&#65039;</i>Penanganan Limbah B3</button>
+    </div>
+    <div class="overlay" id="g-overlay">
+        <h3 id="g-judul">Selamatkan Sungai</h3>
+        <p id="g-teks">Bawa kejernihan air sampai 100%. Salah memilah wadah atau membiarkan benda sampai ke dasar sungai akan mengurangi nyawa.</p>
+        <button type="button" id="g-mulai">Mulai Main</button>
+    </div>
+</div>
+<p class="info-kecil">Tiap pilihan yang benar menampilkan alasan singkatnya, dan semuanya nyambung dengan prinsip kimia hijau di atas.</p>
+<footer>
+    <small>&copy; Kimia Hijau</small>
+</footer>
+<script>
+(function () {
+    // ----- bar progres baca + tombol naik -----
+    var bar = document.getElementById('progres');
+    var naik = document.getElementById('naik');
+    function gulir() {
+        var h = document.documentElement;
+        var maks = h.scrollHeight - h.clientHeight;
+        bar.style.width = (maks > 0 ? (h.scrollTop / maks) * 100 : 0) + '%';
+        if (naik) naik.classList.toggle('tampil', h.scrollTop > 500);
+    }
+    window.addEventListener('scroll', gulir, { passive: true });
+    if (naik) naik.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    gulir();
+
+    // ----- tabel prinsip: cari + tandai paham -----
+    var tabel = document.getElementById('tabel-prinsip');
+    var baris = [];
+    tabel.querySelectorAll('tr').forEach(function (tr) {
+        if (tr.querySelector('th')) return;
+        var no = tr.cells[0].textContent.trim();
+        tr.setAttribute('data-no', no);
+        tr.setAttribute('tabindex', '0');
+        tr.originalHTML = tr.innerHTML;
+        baris.push(tr);
+    });
+
+    var tersimpan = [];
+    try { tersimpan = JSON.parse(localStorage.getItem('kh-paham') || '[]'); } catch (e) {}
+
+    var hitung = document.getElementById('hitung');
+    var batangPaham = document.getElementById('batang-paham');
+    function perbarui() {
+        var n = baris.filter(function (r) { return r.classList.contains('paham'); }).length;
+        hitung.textContent = n + ' dari ' + baris.length + ' prinsip sudah dipahami.' +
+            (n === baris.length ? ' Lengkap, mantap.' : '');
+        batangPaham.style.width = (n / baris.length * 100) + '%';
+        try {
+            localStorage.setItem('kh-paham', JSON.stringify(
+                baris.filter(function (r) { return r.classList.contains('paham'); })
+                     .map(function (r) { return r.getAttribute('data-no'); })));
+        } catch (e) {}
+    }
+
+    baris.forEach(function (tr) {
+        if (tersimpan.indexOf(tr.getAttribute('data-no')) > -1) tr.classList.add('paham');
+        function balik() { tr.classList.toggle('paham'); perbarui(); }
+        tr.addEventListener('click', balik);
+        tr.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); balik(); }
+        });
+    });
+    perbarui();
+
+    function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    document.getElementById('cari').addEventListener('input', function (e) {
+        var q = e.target.value.trim().toLowerCase();
+        baris.forEach(function (tr) {
+            tr.innerHTML = tr.originalHTML;
+            if (!q) { tr.classList.remove('sembunyi'); return; }
+            var cocok = tr.textContent.toLowerCase().indexOf(q) > -1;
+            tr.classList.toggle('sembunyi', !cocok);
+            if (cocok) {
+                var re = new RegExp('(' + esc(q) + ')', 'gi');
+                tr.querySelectorAll('td').forEach(function (td) {
+                    td.childNodes.forEach(function (node) {
+                        if (node.nodeType === 3 && re.test(node.nodeValue)) {
+                            var span = document.createElement('span');
+                            span.innerHTML = node.nodeValue.replace(re, '<mark>$1</mark>');
+                            node.replaceWith(span);
+                        }
+                        re.lastIndex = 0;
+                    });
+                });
+            }
+        });
+    });
+
+    // ----- tabel banding: sorot kolom -----
+    var banding = document.getElementById('tabel-banding');
+    document.querySelectorAll('button[data-mode]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            banding.className = b.getAttribute('data-mode');
+            document.querySelectorAll('button[data-mode]').forEach(function (x) {
+                x.classList.toggle('aktif', x === b);
+            });
+        });
+    });
+
+    // ----- kalkulator ekonomi atom -----
+    var mrProduk = document.getElementById('mr-produk');
+    var mrReaktan = document.getElementById('mr-reaktan');
+    var hasilAE = document.getElementById('hasil-ae');
+    var batangAE = document.getElementById('batang-ae');
+
+    function hitungAE() {
+        var p = parseFloat(mrProduk.value);
+        var daftar = mrReaktan.value.split(',').map(function (s) { return parseFloat(s.trim()); })
+            .filter(function (x) { return !isNaN(x) && x > 0; });
+        if (isNaN(p) || p <= 0 || !daftar.length) {
+            hasilAE.className = 'hasil merah';
+            hasilAE.textContent = 'Isi Mr produk dan minimal satu Mr reaktan dulu.';
+            batangAE.style.width = '0';
+            return;
+        }
+        var total = daftar.reduce(function (a, b) { return a + b; }, 0);
+        var ae = p / total * 100;
+        if (ae > 100) {
+            hasilAE.className = 'hasil merah';
+            hasilAE.textContent = 'Hasilnya lebih dari 100%, berarti ada angka yang keliru. Periksa lagi Mr-nya.';
+            batangAE.style.width = '100%';
+            return;
+        }
+        var komentar = ae >= 90 ? 'Sangat hijau, hampir semua atom masuk ke produk.'
+                     : ae >= 70 ? 'Lumayan baik, tapi masih ada atom yang terbuang.'
+                     : 'Boros atom, ada banyak produk sampingan yang terbentuk.';
+        hasilAE.className = 'hasil';
+        hasilAE.innerHTML = '<b>' + ae.toFixed(1) + '%</b> dari total massa reaktan menjadi produk. ' + komentar;
+        batangAE.style.width = ae + '%';
+    }
+    function on(id, fn) { var e = document.getElementById(id); if (e) e.addEventListener('click', fn); }
+    on('hitung-ae', hitungAE);
+    on('contoh-ae', function () {
+        mrProduk.value = '88.11';
+        mrReaktan.value = '60.05, 46.07';
+        hitungAE();
+    });
+
+    // ----- kalkulator E-factor -----
+    on('hitung-ef', function () {
+        var l = parseFloat(document.getElementById('m-limbah').value);
+        var p = parseFloat(document.getElementById('m-produk').value);
+        var out = document.getElementById('hasil-ef');
+        if (isNaN(l) || isNaN(p) || l < 0 || p <= 0) {
+            out.className = 'hasil merah';
+            out.textContent = 'Massa produk harus lebih dari nol, dan massa limbah tidak boleh negatif.';
+            return;
+        }
+        var ef = l / p;
+        var komentar = ef < 1 ? 'Sangat rendah, limbahnya lebih sedikit daripada produknya.'
+                     : ef <= 5 ? 'Cukup wajar untuk bahan kimia skala besar.'
+                     : 'Tinggi, ini biasa terjadi pada sintesis bahan kimia halus atau farmasi.';
+        out.className = 'hasil';
+        out.innerHTML = 'E-Factor kamu <b>' + ef.toFixed(2) + '</b>. ' + komentar;
+    });
+
+    // ----- kuis mini -----
+    var soal = [
+        {
+            t: 'Pendekatan mana yang sesuai dengan Prinsip 1, Pencegahan Limbah?',
+            o: ['Membangun instalasi pengolahan limbah yang lebih besar',
+                'Merancang reaksi supaya limbah tidak terbentuk sejak awal',
+                'Mengencerkan limbah sebelum dibuang'],
+            b: 1,
+            c: 'Kimia hijau bekerja di hulu. Mengolah limbah di ujung proses justru ciri kimia konvensional.'
+        },
+        {
+            t: 'Mengapa katalis lebih disukai daripada reagen stoikiometrik?',
+            o: ['Katalis dipakai sedikit dan bisa digunakan berulang kali',
+                'Katalis selalu lebih murah',
+                'Katalis habis bereaksi sehingga tidak ada sisa'],
+            b: 0,
+            c: 'Reagen stoikiometrik habis dalam jumlah besar dan sering meninggalkan garam sampingan.'
+        },
+        {
+            t: 'Pelarut mana yang paling selaras dengan prinsip kimia hijau?',
+            o: ['Benzena', 'Diklorometana', 'Air'],
+            b: 2,
+            c: 'Air tidak beracun dan tidak mudah terbakar. Dua lainnya termasuk pelarut organik berbahaya.'
+        }
+    ];
+    var kuis = document.getElementById('kuis');
+    if (kuis) soal.forEach(function (s, i) {
+        var div = document.createElement('div');
+        div.className = 'soal';
+        var p = document.createElement('p');
+        p.textContent = (i + 1) + '. ' + s.t;
+        var wadah = document.createElement('div');
+        wadah.className = 'pilihan';
+        var umpan = document.createElement('div');
+        umpan.className = 'umpan';
+        s.o.forEach(function (teks, j) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = teks;
+            b.addEventListener('click', function () {
+                wadah.querySelectorAll('button').forEach(function (x) { x.classList.remove('benar', 'salah'); });
+                if (j === s.b) {
+                    b.classList.add('benar');
+                    umpan.textContent = 'Tepat. ' + s.c;
+                } else {
+                    b.classList.add('salah');
+                    umpan.textContent = 'Belum pas, coba pilihan lain.';
+                }
+            });
+            wadah.appendChild(b);
+        });
+        div.appendChild(p);
+        div.appendChild(wadah);
+        div.appendChild(umpan);
+        kuis.appendChild(div);
+    });
+})();
+</script>
+<script>
+(function () {
+    var game = document.getElementById('game');
+    var arena = document.getElementById('arena');
+    var sungai = document.getElementById('sungai-warna');
+    var elSkor = document.getElementById('g-skor');
+    var elNyawa = document.getElementById('g-nyawa');
+    var elBar = document.getElementById('g-bar');
+    var elPersen = document.getElementById('g-persen');
+    var pop = document.getElementById('g-pop');
+    var overlay = document.getElementById('g-overlay');
+    var judul = document.getElementById('g-judul');
+    var teks = document.getElementById('g-teks');
+    var tombolMulai = document.getElementById('g-mulai');
+    var tombolJeda = document.getElementById('g-jeda');
+    var bins = Array.prototype.slice.call(game.querySelectorAll('.bin'));
+
+    var ikon = {
+        plastik: '<svg viewBox="0 0 48 48"><rect x="18" y="4" width="12" height="6" rx="2" fill="#3b82a6"/><path d="M19 10h10l4 10v22a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V20z" fill="#bfe6f2" stroke="#3b82a6" stroke-width="2"/><rect x="16" y="26" width="16" height="8" fill="#3b82a6" opacity=".35"/></svg>',
+        jelantah: '<svg viewBox="0 0 48 48"><rect x="14" y="10" width="20" height="32" rx="5" fill="#e8b92d" stroke="#8a6a0a" stroke-width="2"/><rect x="20" y="4" width="8" height="7" rx="2" fill="#8a6a0a"/><path d="M24 20c-4 5-4 8 0 10 4-2 4-5 0-10z" fill="#fff6cf"/></svg>',
+        organik: '<svg viewBox="0 0 48 48"><path d="M10 38L34 14" stroke="#7a5230" stroke-width="3" stroke-linecap="round"/><path d="M22 26c-1-9 6-14 16-14 0 9-6 15-16 14z" fill="#5c9a3c" stroke="#35502a" stroke-width="2"/><path d="M16 32c-6-1-9-5-9-10 6 0 10 3 9 10z" fill="#7bb04f"/></svg>',
+        b3: '<svg viewBox="0 0 48 48"><rect x="11" y="6" width="26" height="36" rx="4" fill="#4a4a4a" stroke="#222" stroke-width="2"/><rect x="11" y="14" width="26" height="3" fill="#222"/><rect x="11" y="31" width="26" height="3" fill="#222"/><circle cx="24" cy="24" r="6" fill="#f2c200"/><text x="24" y="27.5" text-anchor="middle" font-size="8" font-weight="700" fill="#222">B3</text></svg>'
+    };
+
+    var jenis = [
+        { k: 'plastik', label: 'botol plastik', bin: 'plastik', binNama: 'Daur Ulang Plastik',
+          info: 'Plastik bekas bisa dilebur dan dibentuk ulang, jadi kebutuhan bahan baku baru dari minyak bumi ikut berkurang (Prinsip 7).' },
+        { k: 'jelantah', label: 'minyak jelantah', bin: 'biodiesel', binNama: 'Pengolahan Biodiesel',
+          info: 'Minyak jelantah bisa diolah menjadi biodiesel. Limbah berubah jadi bahan baku terbarukan, sungai pun bebas lapisan minyak (Prinsip 1 dan 7).' },
+        { k: 'organik', label: 'daun & ranting', bin: 'kompos', binNama: 'Kompos Organik',
+          info: 'Bahan organik diurai mikroorganisme dan kembali jadi nutrisi tanah. Ini contoh nyata desain untuk degradasi (Prinsip 10).' },
+        { k: 'b3', label: 'drum limbah B3', bin: 'b3', binNama: 'Penanganan Limbah B3',
+          info: 'Limbah B3 harus ditangani khusus supaya tidak meresap ke air dan tanah. Mencegahnya terbentuk sejak awal tetap yang terbaik (Prinsip 1 dan 12).' }
+    ];
+
+    var s = null;
+    var popTimer = null;
+    var rekor = 0;
+    try { rekor = parseInt(localStorage.getItem('kh-rekor') || '0', 10) || 0; } catch (e) {}
+
+    function reset() {
+        if (s) s.items.forEach(function (it) { it.el.remove(); });
+        s = { jalan: false, jeda: false, skor: 0, nyawa: 3, bersih: 15, benar: 0,
+              items: [], t: 0, spawn: 0.6, drag: null, pilih: null };
+        render();
+    }
+
+    function warnaAir() {
+        var t = s.bersih / 100;
+        var h = 45 + 150 * t, sat = 35 + 22 * t, l = 38 + 18 * t;
+        sungai.setAttribute('stroke', 'hsl(' + h.toFixed(0) + ',' + sat.toFixed(0) + '%,' + l.toFixed(0) + '%)');
+    }
+
+    function render() {
+        elSkor.textContent = s.skor;
+        elPersen.textContent = Math.round(s.bersih) + '%';
+        elBar.style.width = s.bersih + '%';
+        var h = '';
+        for (var i = 0; i < 3; i++) h += '<span class="' + (i < s.nyawa ? '' : 'mati') + '">&#9829;</span>';
+        elNyawa.innerHTML = h;
+        warnaAir();
+    }
+
+    function tampilPop(html, salah) {
+        pop.innerHTML = html;
+        pop.className = 'pop tampil' + (salah ? ' salah' : '');
+        clearTimeout(popTimer);
+        popTimer = setTimeout(function () { pop.classList.remove('tampil'); }, 4500);
+    }
+
+    function buatItem() {
+        var j = jenis[Math.floor(Math.random() * jenis.length)];
+        var el = document.createElement('div');
+        el.className = 'item';
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', j.label);
+        el.innerHTML = ikon[j.k] + '<span>' + j.label.replace('&', '&amp;') + '</span>';
+        game.appendChild(el);
+        var w = game.clientWidth;
+        var ukuran = el.offsetWidth;
+        var lv = Math.floor(s.benar / 4);
+        var it = {
+            el: el, j: j,
+            x: w * 0.25 + Math.random() * (w * 0.5 - ukuran),
+            y: -ukuran,
+            vy: 32 + lv * 6 + Math.random() * 10,
+            vx: (Math.random() - 0.5) * 28,
+            ukuran: ukuran
+        };
+        el._it = it;
+        s.items.push(it);
+        taruh(it);
+    }
+
+    function taruh(it) {
+        it.el.style.transform = 'translate(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(1) + 'px)';
+    }
+
+    function hapus(it) {
+        var i = s.items.indexOf(it);
+        if (i > -1) s.items.splice(i, 1);
+        if (s.pilih === it) s.pilih = null;
+        if (s.drag === it) s.drag = null;
+        it.el.classList.add('hilang');
+        setTimeout(function () { it.el.remove(); }, 260);
+    }
+
+    function kedip(bin, kelas) {
+        var b = bins.filter(function (x) { return x.getAttribute('data-bin') === bin; })[0];
+        if (!b) return;
+        b.classList.remove('benar', 'salah');
+        void b.offsetWidth;
+        b.classList.add(kelas);
+    }
+
+    function sortir(it, binTujuan) {
+        if (!s.jalan || s.jeda) return;
+        hapus(it);
+        if (it.j.bin === binTujuan) {
+            s.skor += 10;
+            s.benar++;
+            s.bersih = Math.min(100, s.bersih + 6);
+            kedip(binTujuan, 'benar');
+            tampilPop('<b>Tepat.</b> ' + it.j.info, false);
+        } else {
+            s.nyawa--;
+            s.bersih = Math.max(0, s.bersih - 6);
+            kedip(binTujuan, 'salah');
+            tampilPop('<b>Kurang pas.</b> ' + it.j.label + ' seharusnya masuk ke ' + it.j.binNama + '. ' + it.j.info, true);
+        }
+        render();
+        cekAkhir();
+    }
+
+    function terlewat(it) {
+        hapus(it);
+        s.nyawa--;
+        s.bersih = Math.max(0, s.bersih - 5);
+        tampilPop('<b>Terlewat.</b> ' + it.j.label + ' sudah hanyut sampai ke dasar sungai.', true);
+        render();
+        cekAkhir();
+    }
+
+    function cekAkhir() {
+        if (s.bersih >= 100) akhir(true);
+        else if (s.nyawa <= 0) akhir(false);
+    }
+
+    function akhir(menang) {
+        s.jalan = false;
+        if (s.skor > rekor) {
+            rekor = s.skor;
+            try { localStorage.setItem('kh-rekor', String(rekor)); } catch (e) {}
+        }
+        judul.textContent = menang ? 'Sungai Jernih Kembali' : 'Sungai Belum Terselamatkan';
+        teks.textContent = (menang
+            ? 'Mantap, airnya sudah bening lagi. '
+            : 'Tenang, namanya juga latihan. ') +
+            'Skor kamu ' + s.skor + ', rekor tertinggi ' + rekor + '.';
+        tombolMulai.textContent = 'Main Lagi';
+        overlay.classList.remove('sembunyi');
+    }
+
+    function loop(ts) {
+        if (!s.jalan) return;
+        if (!s.t) s.t = ts;
+        var dt = Math.min(0.05, (ts - s.t) / 1000);
+        s.t = ts;
+        if (!s.jeda) {
+            var lv = Math.floor(s.benar / 4);
+            s.spawn -= dt;
+            if (s.spawn <= 0 && s.items.length < 6) {
+                buatItem();
+                s.spawn = Math.max(1.1, 2.6 - lv * 0.2) + Math.random() * 0.8;
+            }
+            var w = game.clientWidth;
+            var dasar = arena.clientHeight - 24;
+            s.items.slice().forEach(function (it) {
+                if (s.drag === it) return;
+                it.y += it.vy * dt;
+                it.x += it.vx * dt;
+                var minX = w * 0.1, maxX = w * 0.9 - it.ukuran;
+                if (it.x < minX) { it.x = minX; it.vx = Math.abs(it.vx); }
+                if (it.x > maxX) { it.x = maxX; it.vx = -Math.abs(it.vx); }
+                taruh(it);
+                if (it.y > dasar) terlewat(it);
+            });
+        }
+        requestAnimationFrame(loop);
+    }
+
+    function mulai() {
+        reset();
+        s.jalan = true;
+        overlay.classList.add('sembunyi');
+        pop.classList.remove('tampil');
+        requestAnimationFrame(loop);
+    }
+
+    function atur(jeda) {
+        if (!s.jalan) return;
+        s.jeda = jeda;
+        tombolJeda.textContent = jeda ? 'Lanjut' : 'Jeda';
+        if (jeda) {
+            judul.textContent = 'Dijeda';
+            teks.textContent = 'Arus berhenti sebentar. Tarik napas dulu.';
+            tombolMulai.textContent = 'Lanjutkan';
+            overlay.classList.remove('sembunyi');
+        } else {
+            overlay.classList.add('sembunyi');
+        }
+    }
+
+    tombolMulai.addEventListener('click', function () {
+        if (s.jalan && s.jeda) atur(false); else mulai();
+    });
+    tombolJeda.addEventListener('click', function () { atur(!s.jeda); });
+
+    // ----- seret dan lepas -----
+    function binDi(x, y) {
+        for (var i = 0; i < bins.length; i++) {
+            var r = bins[i].getBoundingClientRect();
+            if (x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6) return bins[i];
+        }
+        return null;
+    }
+
+    game.addEventListener('pointerdown', function (e) {
+        var el = e.target.closest ? e.target.closest('.item') : null;
+        if (!el || !el._it || !s.jalan || s.jeda) return;
+        var it = el._it;
+        var r = game.getBoundingClientRect();
+        s.drag = it;
+        it.geser = false;
+        it.ox = e.clientX - r.left - it.x;
+        it.oy = e.clientY - r.top - it.y;
+        it.sx = e.clientX;
+        it.sy = e.clientY;
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        el.classList.add('diseret');
+        e.preventDefault();
+    });
+
+    game.addEventListener('pointermove', function (e) {
+        var it = s.drag;
+        if (!it) return;
+        if (Math.abs(e.clientX - it.sx) + Math.abs(e.clientY - it.sy) > 6) it.geser = true;
+        if (!it.geser) return;
+        var r = game.getBoundingClientRect();
+        it.x = e.clientX - r.left - it.ox;
+        it.y = e.clientY - r.top - it.oy;
+        taruh(it);
+        var b = binDi(e.clientX, e.clientY);
+        bins.forEach(function (x) { x.classList.toggle('sasar', x === b); });
+    });
+
+    function lepas(e) {
+        var it = s.drag;
+        if (!it) return;
+        it.el.classList.remove('diseret');
+        bins.forEach(function (x) { x.classList.remove('sasar'); });
+        s.drag = null;
+        if (e.type === 'pointercancel') return;
+        if (!it.geser) {
+            // ketukan biasa: pilih atau batal pilih
+            var sebelum = s.pilih;
+            if (sebelum) sebelum.el.classList.remove('dipilih');
+            if (sebelum === it) { s.pilih = null; }
+            else { s.pilih = it; it.el.classList.add('dipilih'); }
+            return;
+        }
+        var b = binDi(e.clientX, e.clientY);
+        if (b) sortir(it, b.getAttribute('data-bin'));
+    }
+    game.addEventListener('pointerup', lepas);
+    game.addEventListener('pointercancel', lepas);
+
+    // ketuk wadah setelah memilih benda
+    bins.forEach(function (b) {
+        b.addEventListener('click', function () {
+            if (s.pilih && s.jalan && !s.jeda) sortir(s.pilih, b.getAttribute('data-bin'));
+        });
+    });
+
+    reset();
+})();
+</script>
+</body>
+</html>
